@@ -275,11 +275,37 @@ public class QuizServiceImpl implements QuizService {
 
 		LocalDate endDate = req.getEndDate() == null ? LocalDate.of(2999, 12, 31)//
 				: req.getEndDate();
-		
-		List<Quiz> list = quizDao.getAll(quizName, startDate, endDate);
 
-
+		// 判斷是 後台 還是 前台(只捞已發佈的)
+		List<Quiz> list = new ArrayList<>();
+		if (req.isPublished()) {
+			list = quizDao.getAllPublished(quizName, startDate, endDate);
+		}else {
+			list = quizDao.getAll(quizName, startDate, endDate);
+		}
 		return new SearchRes(ResCodeMessage.SUCCESS.getCode(), //
-				ResCodeMessage.SUCCESS.getMessage());
+				ResCodeMessage.SUCCESS.getMessage(), list); // 記得回傳 List<>
+	}
+
+	// 刪除問卷，包含問題有2個 Dao操作
+	// 操作到2個以上的 Dao 時，記得用事務判斷
+	@Transactional(rollbackOn = Exception.class)
+	@Override
+	public BasicRes delete(int quizId) throws Exception {
+		// 檢查
+		if (quizId <= 0) {
+			return new BasicRes(ResCodeMessage.QUIZ_ID_ERROR.getCode(), //
+					ResCodeMessage.QUIZ_ID_ERROR.getMessage());
+		}
+		try {
+			quizDao.deleteById(quizId);
+			questionDao.deleteByQuizId(quizId);
+		} catch (Exception e) {
+			// 不能 return BasicRes 而是要將發生的異常拋出去
+			// 這樣 @Transactional 才會生效
+			throw e;
+		}
+
+		return null;
 	}
 }

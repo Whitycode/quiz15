@@ -45,13 +45,20 @@ public class QuizServiceController {
 	@PostMapping(value = "quiz/get_questions")
 	public QuestionRes getQuizByQuizId(@RequestParam("quizId") int quizId) {
 		return quizService.getQuizByQuizId(quizId);
-
 	}
 	
 	@PostMapping(value = "quiz/search")
 	public SearchRes search(@RequestBody SearchReq req) {
 		return quizService.search(req);
 	}
+	
+	// API 的路徑: http://localhost:8080/quiz/delete?quizId=1
+		// ?後面的 quizId 必需要和 @RequestParam("quizId") 括弧中的字串一樣
+	@PostMapping(value = "quiz/delete")
+	public BasicRes delete(@RequestParam("quizId")int quizId) throws Exception{
+		return quizService.delete(quizId);
+	}
+
 	
 	// postman Josn 格式
 //	{

@@ -24,14 +24,14 @@ public interface QuizDao extends JpaRepository<Quiz, Integer> {
 	public void insert(String name, String description, LocalDate startDate, //
 			LocalDate endDate, boolean published);
 	// 因為不可能再請求階段就把問卷ID寫進去，會有多人連線衝突問題
-	
+
 	// 捞資料庫裡面最新的 問卷id 編號
 	@Query(value = "SELECT max(id) FROM quiz ", nativeQuery = true)
 	public int getMaxQuizId();
-	
+
 	@Query(value = "SELECT COUNT(id) FROM quiz WHERE id = ?1", nativeQuery = true)
 	public int getCountByQuizId(int quizId);
-	
+
 	// 這邊 update 用 int 是檢查是否更新成功
 	@Modifying
 	@Transactional
@@ -46,5 +46,18 @@ public interface QuizDao extends JpaRepository<Quiz, Integer> {
 	// 模糊搜尋
 	@Query(value = "SELECT * FROM quiz WHERE name LIKE %?1% AND start_date >= ?2 "//
 			+ " and end_date <= ?3", nativeQuery = true)
-	public List<Quiz> getAll(String name, LocalDate startDate,LocalDate endDate);
+	public List<Quiz> getAll(String name, LocalDate startDate, LocalDate endDate);
+
+	// 只搜尋已發佈的
+	// is_published = True 可以寫成 is_published is True (布林值的欄位專用)
+	@Query(value = "SELECT * FROM quiz WHERE name LIKE %?1% AND start_date >= ?2 "//
+			+ " AND end_date <= ?3 AND is_published = True", nativeQuery = true)
+	public List<Quiz> getAllPublished(String name, LocalDate startDate, //
+			LocalDate endDate);
+
+	@Modifying
+	@Transactional
+	@Query(value = "DELETE FROM quiz WHERE id =?", nativeQuery = true)
+	public void deleteById(int id);
+
 }

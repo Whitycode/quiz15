@@ -21,6 +21,7 @@ public interface QuizService {
 	
 	// 模糊搜尋
 	public SearchRes search(SearchReq req);
-	
+	// 刪除問卷
+	public BasicRes delete(int quizId) throws Exception;
 	
 }
