@@ -19,6 +19,7 @@ import com.example.quiz15.vo.QuestionRes;
 import com.example.quiz15.vo.QuestionVo;
 import com.example.quiz15.vo.QuizCreateReq;
 import com.example.quiz15.vo.QuizUpdateReq;
+import com.example.quiz15.vo.SearchReq;
 import com.example.quiz15.vo.SearchRes;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -246,5 +247,39 @@ public class QuizServiceImpl implements QuizService {
 		}
 		return new QuestionRes(ResCodeMessage.SUCCESS.getCode(), //
 				ResCodeMessage.SUCCESS.getMessage(), questionVoList);
+	}
+
+	// 要搜尋的問卷名稱(模糊搜尋)
+	@Override
+	public SearchRes search(SearchReq req) {
+		// 要搜尋的問卷名稱，轉換req的值
+		// 若 quizName 是 Null，轉成空字串
+		// =========== 起頭 ==========
+		String quizName = req.getQuizName();
+		if (quizName == null) {
+			quizName = "";
+		} else { // 多餘的，但為了理解下面的 3元運算子而寫
+			quizName = quizName;
+		}
+		// 3元運算子
+		// 用法 : 變數名稱 = 條件判斷式 ? 判斷結果為 true 時要賦予的值 : 判斷結果為 false 時要賦予的值;
+		quizName = quizName == null ? "" : quizName; // true "" , false quizName
+		// =========== 尾巴 ==========
+		// 上面的判斷式可以精簡成 這樣的 3元運算子
+		String quizName1 = req.getQuizName() == null ? "" : req.getQuizName();
+		// ===========================================
+		// 轉換 開始日期
+		// 沒有選日期 限制日期為 1970-01-01，有日期照舊
+		LocalDate startDate = req.getStartDate() == null ? LocalDate.of(1970, 1, 1)//
+				: req.getStartDate();
+
+		LocalDate endDate = req.getEndDate() == null ? LocalDate.of(2999, 12, 31)//
+				: req.getEndDate();
+		
+		List<Quiz> list = quizDao.getAll(quizName, startDate, endDate);
+
+
+		return new SearchRes(ResCodeMessage.SUCCESS.getCode(), //
+				ResCodeMessage.SUCCESS.getMessage());
 	}
 }

@@ -42,4 +42,9 @@ public interface QuizDao extends JpaRepository<Quiz, Integer> {
 
 	@Query(value = "SELECT * FROM quiz ", nativeQuery = true)
 	public List<Quiz> getAll();
+
+	// 模糊搜尋
+	@Query(value = "SELECT * FROM quiz WHERE name LIKE %?1% AND start_date >= ?2 "//
+			+ " and end_date <= ?3", nativeQuery = true)
+	public List<Quiz> getAll(String name, LocalDate startDate,LocalDate endDate);
 }

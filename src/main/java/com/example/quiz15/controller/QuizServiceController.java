@@ -13,6 +13,7 @@ import com.example.quiz15.vo.BasicRes;
 import com.example.quiz15.vo.QuestionRes;
 import com.example.quiz15.vo.QuizCreateReq;
 import com.example.quiz15.vo.QuizUpdateReq;
+import com.example.quiz15.vo.SearchReq;
 import com.example.quiz15.vo.SearchRes;
 
 import jakarta.validation.Valid;
@@ -46,6 +47,12 @@ public class QuizServiceController {
 		return quizService.getQuizByQuizId(quizId);
 
 	}
+	
+	@PostMapping(value = "quiz/search")
+	public SearchRes search(@RequestBody SearchReq req) {
+		return quizService.search(req);
+	}
+	
 	// postman Josn 格式
 //	{
 //	    "name": "問卷名稱",
