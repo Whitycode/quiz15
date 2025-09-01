@@ -46,7 +46,10 @@ public interface QuizDao extends JpaRepository<Quiz, Integer> {
 	// 模糊搜尋
 	@Query(value = "SELECT * FROM quiz WHERE name LIKE %?1% AND start_date >= ?2 "//
 			+ " and end_date <= ?3", nativeQuery = true)
-	public List<Quiz> getAll(String name, LocalDate startDate, LocalDate endDate);
+	public List<Quiz> getAll(String quizName, LocalDate startDate, LocalDate endDate);
+	// ServiceImpl search方法 名字用 quizName, 因為 search 的要求 SearchReq 裡面的參數用quizName
+	// 要改的話，這裡 & SearchReq & ServiceImpl 的 quizName & get set都要改 
+	
 
 	// 只搜尋已發佈的
 	// is_published = True 可以寫成 is_published is True (布林值的欄位專用)
@@ -60,4 +63,13 @@ public interface QuizDao extends JpaRepository<Quiz, Integer> {
 	@Query(value = "DELETE FROM quiz WHERE id =?", nativeQuery = true)
 	public void deleteById(int id);
 
+	
+	@Query(value = "SELECT * FROM quiz WHERE id =?", nativeQuery = true)
+	public Quiz getById(int id);
+	
+	// 問卷檢查是否可填寫
+	@Query(value = "SELECT COUNT(id) FROM quiz WHERE id =?1 AND ?2>= start_date "
+			+ " AND ?2 <= end_date AND is_published = true", nativeQuery = true)
+	public int selectCountById(int id, LocalDate now); // checkQuizById
+	
 }

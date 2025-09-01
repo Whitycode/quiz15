@@ -13,11 +13,18 @@ public enum ResCodeMessage {
 	QUIZ_CRATE_ERROR(400, "Quiz Crate Erro!!"),//
 	QUIZ_UPDATE_FAILED(400, "Quiz Update Failed!!"),//
 	DATE_FORMAT_ERROR(400,"Date Format Error"),//
+	QUIZ_CANNOT_BE_EDITED(400,"Quiz Cannot Be Edited"),
 	
 	QUESTION_TYPE_ERROR(400,"Question Type Error"),//
 	OPTIONS_INSUFFICIENT(400, "Options Insufficient!!"),//
 	TEXT_HAS_OPTIONS_ERROR(400, "Text Has Options Error!!"),//
 	OPTIONS_TRANSFER_ERROR(400, "Options Transfer Error!!"),//
+
+	ANSWER_REQUIRED(400,"Answer Required"),//
+	QUESTION_TYPE_IS_SINGLE(400,"Question Type Is Single"),//
+	OPTION_ANSWER_MISMATCH(400, "Option Answer Mismatch!!"),//
+	EMAIL_DUPLICATED(400, "Email Duplicated!!"),//
+	OBJECTMAPPER_PROCESSING_ERROR(400, "ObjectMapper Processing Error!!"),//
 
 
 	

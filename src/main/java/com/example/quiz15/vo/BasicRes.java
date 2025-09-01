@@ -1,6 +1,6 @@
 package com.example.quiz15.vo;
 
-// BasicRes 基本統一回應
+// BasicRes 基本報錯回應
 public class BasicRes {
 
 	// code : HTTP狀態碼

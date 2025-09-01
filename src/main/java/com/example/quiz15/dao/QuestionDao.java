@@ -29,8 +29,10 @@ public interface QuestionDao extends JpaRepository<Question, QuestionId> {
 	@Query(value = "DELETE FROM question WHERE quiz_id =?1", nativeQuery = true)
 	public void deleteByQuizId(int quizId);
 	
-	
+	// 提取問卷中的所有題目，question 表
 	@Query(value = "SELECT * FROM question WHERE quiz_id =?1", nativeQuery = true)
 	public List<Question> getQuestionsByQuizId(int quizId);
+	
+	
 	
 }

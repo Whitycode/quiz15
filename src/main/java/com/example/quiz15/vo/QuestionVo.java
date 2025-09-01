@@ -29,7 +29,7 @@ public class QuestionVo {
 	@NotBlank(message = ConstantsMessage.QUESTION_TYPE_ERROR)
 	private String type;
 
-	private boolean required;
+	private boolean required; // 是否必填
 
 	// 因為是對應 單選、多選、簡答題 這三個選項，簡答題沒選項所以不檢查
 	@Valid // 嵌套驗證: QuestionVo 也有使用 資料驗證，再補上 @Valid

@@ -1,39 +1,52 @@
 package com.example.quiz15.entity;
 
 import java.time.LocalDate;
+import java.util.List;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
 @Entity
 @Table(name = "quiz")
 public class Quiz {
-	
+
 //	@GeneratedValue
 	@Id
 	@Column(name = "id")
 	private int id;
-	
+
 	@Column(name = "name")
 	private String name;
-	
+
 	@Column(name = "description")
 	private String description;
-	
+
 	@Column(name = "start_date")
 	private LocalDate startDate;
-	
+
 	@Column(name = "end_date")
 	private LocalDate endDate;
-	
+
 	// boolean 沒有get方法 只有is
 	// 但參數不要加 is 會被替換掉
 	@Column(name = "is_published")
 	private boolean published;
-	
+
+	@Transient
+	private List<Question> questionList;
+
 	//
+
+	public List<Question> getQuestionList() {
+		return questionList;
+	}
+
+	public void setQuestionList(List<Question> questionList) {
+		this.questionList = questionList;
+	}
 
 	public int getId() {
 		return id;
@@ -82,6 +95,5 @@ public class Quiz {
 	public void setPublished(boolean published) {
 		this.published = published;
 	}
-	
 
 }
